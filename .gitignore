@@ -1,0 +1,19 @@
+# Environment secrets — NEVER commit this
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+
+# Data (scan history resets on each deploy — that's fine)
+data/scan_history.json
+
+# VS Code
+.vscode/
+
+# Temp files
+verify_tests.py
+*.log
