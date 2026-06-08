@@ -251,11 +251,11 @@ def render_header():
                 </span>
                 <span style="background: rgba(48,209,88,0.1); color: #30D158; padding: 4px 12px;
                              border-radius: 20px; font-size: 0.75rem; border: 1px solid rgba(48,209,88,0.2);">
-                    asyncio Parallel
+                    Multi-Thread Engine
                 </span>
                 <span style="background: rgba(255,214,10,0.1); color: #FFD60A; padding: 4px 12px;
                              border-radius: 20px; font-size: 0.75rem; border: 1px solid rgba(255,214,10,0.2);">
-                    Groq LLM
+                    NLP Triage
                 </span>
             </div>
         </div>
@@ -270,13 +270,13 @@ def render_controls():
 
     # Agent status in sidebar (still works when open, not critical)
     with st.sidebar:
-        st.markdown("### 🤖 Agent Status")
+        st.markdown("### 🔒 Agent Status")
         agents_info = [
             ("🔍", "Vulnerability Scanner", "#0070F3"),
             ("⚠️", "Threat Detection", "#FF6B35"),
             ("📋", "Log Analyzer", "#FFD60A"),
             ("🚨", "Intrusion Detection", "#FF2D55"),
-            ("🧠", "Anomaly Agent (ML)", "#A78BFA"),
+            ("🧠", "Anomaly Detection", "#A78BFA"),
             ("🎯", "Response Agent", "#30D158"),
         ]
         for icon, name, color in agents_info:
@@ -292,7 +292,7 @@ def render_controls():
         st.markdown("---")
         st.markdown(
             '<p style="font-size:0.75rem;color:#475569;text-align:center;">'
-            '100% Free · No paid APIs required<br>Groq · Scikit-Learn · Streamlit</p>',
+            'SentinelAI v2.0<br>Multi-Agent Cybersecurity Platform</p>',
             unsafe_allow_html=True,
         )
 
@@ -323,7 +323,7 @@ def render_controls():
         ("⚠️", "Threat Detection",      "#FF6B35"),
         ("📋", "Log Analyzer",          "#FFD60A"),
         ("🚨", "Intrusion Detection",   "#FF2D55"),
-        ("🧠", "Anomaly Agent (ML)",    "#A78BFA"),
+        ("🧠", "Anomaly Detection",     "#A78BFA"),
         ("🎯", "Response Agent",        "#30D158"),
     ]
     agent_cards = "".join([
@@ -681,7 +681,7 @@ def tab_recommendations(scan_result: dict, persona: str):
             """, unsafe_allow_html=True)
 
     st.markdown("---")
-    st.markdown("#### 🤖 AI Triage Summary")
+    st.markdown("#### 📋 Threat Intelligence Summary")
 
     triage_text = scan_result["context"].get("triage_summary", "No triage data available.")
     n_threats = sum(len(r.get("threats", [])) for r in scan_result["agent_results"])
@@ -702,8 +702,8 @@ def tab_recommendations(scan_result: dict, persona: str):
         padding: 20px 24px;
     ">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-            <span style="font-size:1.1rem;">🤖</span>
-            <span style="font-weight:600;color:#A78BFA;">Groq LLM Analysis</span>
+            <span style="font-size:1.1rem;">🔍</span>
+            <span style="font-weight:600;color:#A78BFA;">Threat Intelligence Report</span>
         </div>
         <div style="color:#CBD5E1;font-size:0.88rem;line-height:1.7;white-space:pre-wrap;">{summary}</div>
     </div>
@@ -840,7 +840,7 @@ def render_live_simulation(persona: str):
 
         # Run full scan on simulation logs
         sim_logs = get_simulation_logs()
-        with st.spinner("Running 6 agents in parallel..."):
+        with st.spinner("Running multi-agent analysis..."):
             result = run_scan(sim_logs)
 
         show_results(result, persona)
@@ -862,7 +862,7 @@ def show_results(scan_result: dict, persona: str):
     col1.metric("🔴 Risk Score", f"{scan_result['risk_score']}/100")
     col2.metric("⚠️ Total Threats", n_threats)
     col3.metric("🚨 Total Alerts", len(all_alerts))
-    col4.metric("🧠 ML Anomalies", scan_result["context"].get("anomaly_count", 0))
+    col4.metric("🧠 Anomalies", scan_result["context"].get("anomaly_count", 0))
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -923,7 +923,7 @@ def main():
                 st.error("❌ File must contain a JSON array of log objects.")
                 return
 
-            with st.spinner("🔍 Running 6 agents in parallel via asyncio..."):
+            with st.spinner("🔍 Running multi-agent security analysis..."):
                 scan_result = run_scan(logs)
 
             show_results(scan_result, persona)
@@ -957,15 +957,15 @@ def main():
             <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                 <span style="background:rgba(0,212,255,0.08);color:#00D4FF;padding:6px 16px;
                              border-radius:20px;font-size:0.8rem;border:1px solid rgba(0,212,255,0.2);">
-                    Isolation Forest ML
+                    Anomaly Detection
                 </span>
                 <span style="background:rgba(167,139,250,0.08);color:#A78BFA;padding:6px 16px;
                              border-radius:20px;font-size:0.8rem;border:1px solid rgba(167,139,250,0.2);">
-                    Groq LLM Triage
+                    NLP Triage
                 </span>
                 <span style="background:rgba(48,209,88,0.08);color:#30D158;padding:6px 16px;
                              border-radius:20px;font-size:0.8rem;border:1px solid rgba(48,209,88,0.2);">
-                    asyncio Parallel
+                    Multi-Thread Engine
                 </span>
             </div>
         </div>

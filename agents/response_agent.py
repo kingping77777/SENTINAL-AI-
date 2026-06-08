@@ -2,7 +2,7 @@
 SentinelAI — Response Agent
 Aggregates all agent findings from shared context and produces
 prioritised remediation recommendations.
-Passes output to Groq LLM for natural language triage.
+Passes output to the triage engine for natural language analysis.
 """
 
 from agents.base_agent import BaseAgent
@@ -36,7 +36,7 @@ class ResponseAgent(BaseAgent):
 
         self.threats = critical + high + medium
 
-        # Build a structured triage summary (used by Groq LLM or fallback)
+        # Build a structured triage summary (used by the triage engine or fallback)
         triage_text = self._build_triage_text(critical, high, medium, context)
         context["triage_summary"] = triage_text
 
